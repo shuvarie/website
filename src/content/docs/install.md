@@ -1,6 +1,6 @@
 ---
 title: Install
-description: "Get the shuvarie binary with Nix or Cargo, then survive the first run."
+description: "The one-line installer, AUR, Nix or Cargo, then survive the first run."
 group: Getting started
 order: 1
 ---
@@ -9,8 +9,9 @@ order: 1
 	import Aside from '#lib/components/Aside.svelte';
 </script>
 
-Shuvarie ships as a single binary, `shuvarie`. Install it with Nix or build
-it with a Rust toolchain — both give you the same program.
+Shuvarie ships as a single binary, `shuvarie`. The installer script unpacks the
+prebuilt release for your platform; AUR, Nix and Cargo give you the same program
+from a package manager or a build.
 
 <Aside kind="tip" title="this page is MDX">
 	This callout is a Svelte component imported straight into the markdown. Docs
@@ -22,9 +23,69 @@ it with a Rust toolchain — both give you the same program.
 ## Requirements
 
 - A terminal. Shuvarie is a TUI — it runs entirely inside your terminal.
+- A supported platform: Linux (`x86_64`, `aarch64`) or macOS (`x86_64`,
+  `arm64`). Windows builds are published as a `.zip` and an NSIS installer.
 - One LLM provider to talk to: a local [Ollama](https://ollama.com), or an
   API key for OpenAI, Anthropic, Google, OpenRouter, Azure, AWS Bedrock,
   Vercel and more. You pick the provider on first launch.
+
+## Installer script
+
+The shortest path. It resolves the latest release, downloads the tarball for
+your platform, verifies it against the release's `SHA256SUMS`, and drops the
+binary on your `PATH`:
+
+```sh
+curl -fsSL https://shuvarie.org/install.sh | sh
+```
+
+- Linux: `x86_64` and `aarch64`, glibc by default — the build targets glibc
+  2.17, so it runs from RHEL 7 onwards — or `--libc musl` for a fully static
+  binary.
+- macOS: `x86_64` and Apple Silicon.
+- Windows: use the `.zip` or the `-setup-…exe` installer from the
+  [releases page](https://github.com/shuvarie/shuvarie/releases).
+
+It installs to `/usr/local/bin` when run as root and to `$HOME/.local/bin`
+otherwise. When that directory is not already on your `PATH` the script says so
+and prints the `export PATH=…` line for your shell profile.
+
+The same script is in the repository as `scripts/install.sh`, so a checkout can
+run it with options:
+
+```sh
+./scripts/install.sh --help
+```
+
+| Option | Meaning |
+| ---------- | --------- |
+| `-v`, `--version VER` | Install a specific version instead of the latest (`0.6.7` or `v0.6.7`) |
+| `-d`, `--dir DIR` | Install the binary into `DIR` |
+| `--libc LIBC` | Linux only: `gnu` (default) or `musl` (fully static) |
+| `--no-verify` | Skip SHA-256 checksum verification |
+| `-h`, `--help` | Show usage and exit |
+
+Every flag has an environment twin — `SHUVARIE_VERSION`,
+`SHUVARIE_INSTALL_DIR`, `SHUVARIE_LIBC` — and `GITHUB_TOKEN` is honoured when
+resolving the latest release, which lifts the GitHub API rate limit. `curl` or
+`wget` is required; `sha256sum`, `shasum` or `openssl` for the checksum.
+
+<Aside kind="note" title="updates">
+	Once installed, `shuvarie update` re-runs the same download, checksum check
+	and in-place swap from inside the binary — no script to keep around. See
+	[Usage → the command line](/docs/usage/cli#updating).
+</Aside>
+
+## Arch Linux (AUR)
+
+The prebuilt binary, or the source build:
+
+```sh
+yay -S shuvarie-bin   # prebuilt binary
+yay -S shuvarie       # built from source
+```
+
+`paru` and the rest of the AUR helpers work the same way.
 
 ## Install with Nix
 

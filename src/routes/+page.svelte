@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CopyBlock from '#lib/components/CopyBlock.svelte';
 	import CopyCommand from '#lib/components/CopyCommand.svelte';
 	import DownloadButton from '#lib/components/DownloadButton.svelte';
 	import Terminal from '#lib/components/Terminal.svelte';
@@ -50,7 +51,7 @@
 		{
 			href: '/docs/install',
 			label: 'Install',
-			body: 'Nix or Cargo, then the first-run flow: provider setup and workspace trust.'
+			body: 'The one-line installer, AUR, Nix or Cargo, then the first-run flow: provider setup and workspace trust.'
 		},
 		{
 			href: '/docs/usage',
@@ -125,6 +126,14 @@
 						read the docs
 					</a>
 				</div>
+
+				<!-- The installer is the shortest path from here to a prompt, so it sits
+				     with the CTAs rather than only at the foot of the page. -->
+				<CopyBlock
+					class="mt-5 max-w-md"
+					label="Install"
+					code="curl -fsSL https://shuvarie.org/install.sh | sh"
+				/>
 			</div>
 		</div>
 
@@ -286,8 +295,13 @@
 				Summon it in millis
 			</h2>
 			<p class="mt-4 max-w-md text-[14px] leading-relaxed text-fog">
-				A single binary. Pick a provider on first launch — a local Ollama needs no key — and answer
-				the workspace trust prompt. Then type.
+				A single binary. The installer one-liner above is the shortest path; the package managers
+				here work just as well. Then pick a provider on first launch — a local Ollama needs no key —
+				and answer the workspace trust prompt.
+			</p>
+			<p class="mt-3 max-w-md font-mono text-2xs leading-relaxed text-fog-dim">
+				<span class="border border-line bg-panel-2 px-1.5 py-0.5 text-gold-soft">shuvarie update</span>
+				re-runs the same download, checksum check and in-place swap.
 			</p>
 			<div
 				class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-2xs tracking-[0.14em] text-fog-dim uppercase"
@@ -300,6 +314,7 @@
 		</div>
 
 		<div class="space-y-2">
+			<CopyCommand label="aur" command="yay -S shuvarie-bin" />
 			<CopyCommand label="try" command="nix run github:shuvarie/shuvarie" />
 			<CopyCommand label="keep" command="nix profile install github:shuvarie/shuvarie" />
 			<CopyCommand label="cargo" command="cargo install --path ." />
