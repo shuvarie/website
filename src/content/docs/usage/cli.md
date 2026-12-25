@@ -1,6 +1,6 @@
 ---
 title: Command line & the prompt
-description: "Invocation flags, headless `shuvarie run`, and how the input line behaves."
+description: "Invocation flags, headless `shuvarie run`, MCP/provider commands and the input line."
 group: Usage
 order: 1
 ---
@@ -13,12 +13,19 @@ order: 1
 | `-c`, `--current` | Resume the most recently updated session |
 | `-s`, `--session <UUID>` | Resume a specific session by UUID |
 | `--config <FILE>` | Use an explicit config file, bypassing the workspace-config trust scan |
+| `--worktree <NAME>` | Run in a linked git worktree instead of the main checkout (see [Worktrees](/docs/usage/worktree)) |
 | `shuvarie run <PROMPT>` | Run one prompt headlessly, without the TUI (see below) |
 | `shuvarie import <FILE>` | Import a session JSON snapshot and exit |
-| `shuvarie export [DEST]` | Export a session to JSON and exit (`-s` picks the session, default the most recent; an empty `DEST` picks an automatic path) |
+| `shuvarie export <DEST>` | Export a session to JSON and exit (`-s` picks the session, default the most recent; a directory `DEST` gets an automatic file name) |
+| `shuvarie mcp …` | Add, list or remove the MCP servers a config file declares |
+| `shuvarie provider scan` | Register every provider whose API-key variable is set in the environment |
 | `shuvarie update` | Update the binary to the latest release |
 | `-h`, `--help` | Show help |
 | `-V`, `--version` | Show version |
+
+`--worktree` is global: it applies to the TUI and to `shuvarie run`, and a
+resumed session re-enters the worktree it was recorded in unless `--worktree`
+says otherwise.
 
 When you quit, Shuvarie prints the exact command to reopen the session:
 
@@ -37,14 +44,15 @@ alone. The prompt is every word after `run`, joined with spaces.
 ```sh
 shuvarie run fix the failing tests in src/parser
 shuvarie -c run --permission-handle allow-all now commit it   # resume a session
+shuvarie --worktree topic run "fix the failing tests"         # isolated in a worktree
 ```
 
 The assistant's reply is streamed to **stdout** as it arrives, so it pipes
 into `less`, a file or another program cleanly. Everything else — tool
-activity, permission decisions, retries, warnings and the resume hint — goes
-to **stderr**. A run that finishes cleanly (or is cancelled) exits `0`; a
-failed turn exits non-zero. `-c`/`--session` resume a session first, exactly
-as they do interactively.
+activity, permission decisions, retries, warnings, the worktree in use and the
+resume hint — goes to **stderr**. A run that finishes cleanly (or is
+cancelled) exits `0`; a failed turn exits non-zero. `-c`/`--session` resume a
+session first, exactly as they do interactively.
 
 | Flag | Meaning |
 | ------ | --------- |
@@ -56,6 +64,45 @@ A headless run **never prompts** for workspace trust and never writes
 `trusts.kdl`: it takes `--trust`, or the decision already recorded for the
 directory. The `question` tool is not offered to the model in this mode, so
 it cannot block on a dialog; a stray ask is dismissed with a warning.
+
+## Managing MCP servers from the shell
+
+`shuvarie mcp` edits the `tools { mcp { … } }` section of a config file
+without opening the TUI:
+
+```sh
+shuvarie mcp list
+shuvarie mcp add stdio github --command npx --arg -y --arg @modelcontextprotocol/server-github \
+  --env GITHUB_TOKEN='$GITHUB_TOKEN'
+shuvarie mcp remove github
+```
+
+| Form | Effect |
+| ---- | ------ |
+| `shuvarie mcp list` | Print the servers the resolved config declares (nothing is connected) |
+| `shuvarie mcp add stdio <NAME> --command <CMD> [--arg <ARG>]… [--env NAME=VALUE]… [--no-inherit-env]` | Add a stdio server; `--arg` and `--env` are repeatable and env values may use `$VAR`/`${VAR}` placeholders |
+| `shuvarie mcp remove <NAME>` | Remove a server by name |
+
+A mutation writes exactly one file: the `--config` file when given, the
+global config under `--global`, else this workspace's local config. `--force`
+replaces an existing server with the same name on `add`. See
+[Tools & integrations](/docs/configuration/tools#mcp-servers) for the config
+shape and runtime behaviour.
+
+## Scanning providers from the shell
+
+`shuvarie provider scan` reads the environment for every API-key variable the
+catalog names, lists the unregistered providers whose keys are exported, and —
+after confirmation — writes them to `connections.kdl`:
+
+```sh
+shuvarie provider scan
+shuvarie provider scan --yes     # add without asking
+```
+
+Nothing is copied out of your environment: the connection holds the
+variable's name (`api-key-env`), not its secret. When stdin is not a terminal
+the scan prints what it found and adds nothing unless `--yes` is passed.
 
 ## Updating
 
@@ -72,8 +119,12 @@ restart `shuvarie` to use the new version.
   instead of prompting the agent (bash mode).
 - A leading `/` or `:` starts a **slash command**
   ([list](/docs/usage/commands)). Matching is case-insensitive; type the
-  trigger twice (`//`) to send a literal slash. An autocomplete menu
-  appears as you type.
+  trigger twice (`//` or `::`) to send a literal slash/colon. An autocomplete
+  menu appears as you type.
+- A submitted slash command that matches a
+  [custom command](/docs/usage/custom-commands) expands its prompt template
+  and sends it (with its `model:` override, when set). Custom commands that
+  collide with a built-in are reached as `/custom:<name>`.
 - A submit that opens with `/` or `:` but matches no built-in, custom or
   skill command is held back as a likely typo, with the prompt
   *“This might be an invalid slash command”*: <kbd>Enter</kbd> sends it as
@@ -90,6 +141,9 @@ restart `shuvarie` to use the new version.
   an attachment too, and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> (or
   <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) pastes an image straight off
   the system clipboard.
+- <kbd>Tab</kbd> moves focus into the chat; see
+  [Keybindings](/docs/usage/keybindings#chat-focus). With the chat focused,
+  `/` starts a live search over the transcript.
 
 ## Unstaged changes
 

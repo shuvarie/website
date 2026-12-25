@@ -20,12 +20,12 @@
 	const heading = $derived(title ?? style.fallback);
 </script>
 
-<aside class="my-6 border border-line border-l-2 {style.bar} bg-panel/60 px-4 py-3">
-	<p class="mb-1.5 flex items-center gap-2 font-mono text-2xs tracking-[0.16em] uppercase {style.label}">
+<aside class="my-6 border border-line border-l-2 {style.bar} bg-panel px-4 py-3">
+	<p class="mb-1.5 flex items-center gap-2 font-mono text-2xs tracking-[0.14em] uppercase {style.label}">
 		<span aria-hidden="true">{style.mark}</span>
 		<span>{heading}</span>
 	</p>
-	<div class="text-[13.5px] leading-relaxed text-fog [&>p:first-child]:mt-0 [&>p:last-child]:mb-0">
+	<div class="text-[15px] leading-relaxed text-fog [&>p:first-child]:mt-0 [&>p:last-child]:mb-0">
 		{@render children()}
 	</div>
 </aside>

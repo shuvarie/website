@@ -22,12 +22,12 @@
 			<span class="text-fog">{data.group}</span>
 		</p>
 
-		<h1 class="mt-3 font-mono text-2xl font-semibold tracking-tight text-chalk sm:text-3xl">
+		<h1 class="mt-3 text-3xl font-semibold tracking-tight text-chalk sm:text-4xl">
 			{data.doc.title}
 		</h1>
 
 		{#if data.doc.description}
-			<p class="mt-2 max-w-xl text-[13.5px] leading-relaxed text-fog">{data.doc.description}</p>
+			<p class="mt-2 max-w-xl text-[15px] leading-relaxed text-fog">{data.doc.description}</p>
 		{/if}
 
 		<div class="prose mt-8">
@@ -38,10 +38,10 @@
 			{#if data.prev}
 				<a
 					href={data.prev.href}
-					class="group border border-line bg-ink/50 px-4 py-3 transition-colors hover:border-line-bright hover:bg-panel"
+					class="group border border-line px-4 py-3 transition-colors hover:border-line-bright hover:bg-panel"
 				>
-					<span class="font-mono text-2xs tracking-[0.16em] text-fog-dim uppercase">← prev</span>
-					<span class="mt-1 block font-mono text-xs text-chalk group-hover:text-gold-soft"
+					<span class="font-mono text-2xs tracking-[0.14em] text-fog-dim uppercase">← prev</span>
+					<span class="mt-1 block text-[15px] text-chalk group-hover:text-gold-soft"
 						>{data.prev.title}</span
 					>
 				</a>
@@ -51,10 +51,10 @@
 			{#if data.next}
 				<a
 					href={data.next.href}
-					class="group border border-line bg-ink/50 px-4 py-3 text-right transition-colors hover:border-line-bright hover:bg-panel sm:col-start-2"
+					class="group border border-line px-4 py-3 text-right transition-colors hover:border-line-bright hover:bg-panel sm:col-start-2"
 				>
-					<span class="font-mono text-2xs tracking-[0.16em] text-fog-dim uppercase">next →</span>
-					<span class="mt-1 block font-mono text-xs text-chalk group-hover:text-gold-soft"
+					<span class="font-mono text-2xs tracking-[0.14em] text-fog-dim uppercase">next →</span>
+					<span class="mt-1 block text-[15px] text-chalk group-hover:text-gold-soft"
 						>{data.next.title}</span
 					>
 				</a>

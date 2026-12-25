@@ -23,6 +23,14 @@ agent is busy. The active entry is the one with a background. When the strip
 does not fit, the window is anchored on the active tab and the dropped runs
 collapse to `…`.
 
+Two kinds of tabs sit beside ordinary workspace tabs:
+
+- A **worktree tab**, opened with `/worktree <name>`, whose agent runs in a
+  linked git worktree — see [Worktree isolation](/docs/usage/worktree).
+- A **side-question tab**, opened by [`/btw <question>`](/docs/usage/commands),
+  which shows a detached fork of the current conversation. Nothing from it is
+  saved, and it is never part of the session's history.
+
 ## Opening and closing
 
 - [`/newtab [path]`](/docs/usage/commands) opens another agent. Without a path
@@ -35,17 +43,22 @@ collapse to `…`.
   must not keep talking, and billing, with nowhere to deliver), and its LSP
   servers and MCP connections stop with it.
 - The **last** tab stays open — closing it would leave nothing to draw, so
-  `/closetab` says so instead; `/quit` is what exits the program.
+  `/closetab` says so instead; `/quit` is what exits the program. When an
+  agent is still running or more than one tab is open, `/quit` (or
+  <kbd>Ctrl+C</kbd> on an empty composer) asks for confirmation first.
 
 ## Switching
 
 | Key | Action |
 | ----- | -------- |
 | <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Cycle back / forward, wrapping at the ends |
-| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>9</kbd> | Jump to that position in the strip |
+| <kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd> | Jump to that position in the strip |
 
-Both are gated on there being more than one tab, so with a single tab every
-chord the composer had before tabs existed is still the composer's.
+All of these are gated on there being more than one tab, so with a single tab
+every chord the composer had before tabs existed is still the composer's. The
+chords are remappable under
+[`keys { … }`](/docs/configuration/keys) (`tab-prev`, `tab-next`,
+`tab-1` … `tab-9`).
 
 ## What is per tab, what is shared
 

@@ -15,7 +15,7 @@ order: 1
 | Connections | `~/.config/shuvarie/connections.kdl` | Providers, API keys and decision-model connections — keep it private |
 | Trust records | `~/.config/shuvarie/trusts.kdl` | Written by the trust prompt |
 | Global session store | `~/.local/share/shuvarie/data.db` (with `session-dir.kdl`) | Sessions for every workspace, with `db { global-store #true }` |
-| Custom commands | `commands/<name>/command.md` in the workspace `.shuvarie/` dir or the global config dir | One directory per command; workspace copies win — see [Slash commands](/docs/usage/commands) |
+| Custom commands | `commands/<name>/command.md` in the workspace `.shuvarie/` dir or the global config dir | One directory per command; workspace copies win — see [Custom slash commands](/docs/usage/custom-commands) |
 | Drop-in dirs | `scene.d/`, `themes.d/` next to each config level | Every sorted `*.kdl` file is loaded; broken files are skipped with a warning |
 
 Debug builds keep a parallel hall — `~/.config/shuvarie-dev/`,
@@ -31,17 +31,17 @@ while the shared `connections.kdl` and `ui` prefs stay the user's.
 For each top-level section, the highest layer that defines it wins wholesale
 (`./shuvarie.kdl` → `./.shuvarie/config.kdl` → global). Exceptions:
 `lsp.servers` and `registries` merge key-by-key, `permissions` rule lists
-stack (the built-in baseline sits deepest), and `scenes`/`themes` merge
-field-wise per name. Defining the same scene or theme name twice within one
-layer loads neither copy. Unknown sections are ignored; duplicate keys are
-an error.
+stack (the built-in baseline sits deepest), `keys` takes the highest layer
+wholesale, and `scenes`/`themes` merge field-wise per name. Defining the same
+scene or theme name twice within one layer loads neither copy. Unknown
+sections are ignored; duplicate keys are an error.
 
 ## Accepted sections
 
 `ui`, `db`, `embedding`, `agent`, `attachments`, `lsp`, `skills`,
 `default-providers`, `context`, `shell`, `registries`, `tools`, `codemode`,
-`permissions`, `decisions`, `ranking`, `scenes`, `themes`, `retry` — each is
-covered on a subsection page: [Interface](/docs/configuration/ui),
+`permissions`, `decisions`, `ranking`, `scenes`, `themes`, `retry`, `keys` —
+each is covered on a subsection page: [Interface](/docs/configuration/ui),
 [Agent & context](/docs/configuration/agent),
 [Skills](/docs/configuration/skills),
 [Tools & integrations](/docs/configuration/tools),
@@ -49,8 +49,9 @@ covered on a subsection page: [Interface](/docs/configuration/ui),
 [Attachments](/docs/configuration/attachments),
 [Providers & models](/docs/configuration/providers),
 [Scenes](/docs/configuration/scenes),
-[Permissions](/docs/configuration/permissions) and
-[Decisions](/docs/configuration/decisions).
+[Permissions](/docs/configuration/permissions),
+[Decisions](/docs/configuration/decisions) and
+[Key bindings](/docs/configuration/keys).
 
 ## Turning a section on or off
 

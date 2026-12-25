@@ -10,7 +10,7 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<meta name="theme-color" content="#07080a" />
+	<meta name="theme-color" content="#0a0a0b" />
 </svelte:head>
 
 <a

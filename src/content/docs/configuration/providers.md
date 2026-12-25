@@ -56,6 +56,11 @@ Notes:
   <kbd>Alt</kbd>+<kbd>E</kbd> over the API key row flips it to the variable
   Selune names for that provider — but only while that variable actually holds
   a value, since a source that cannot resolve would only mislead.
+- `/scan-providers` (or `shuvarie provider scan` from the shell, `-y`/`--yes`
+  to skip the confirmation) reads every API-key variable the catalog names and
+  offers to register the providers whose keys are already exported — writing
+  `api-key-env`, never the secret itself. The add-provider wizard's **Scan
+  environment for keys…** row runs the same scan.
 
 ## decision-providers
 

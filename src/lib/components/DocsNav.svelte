@@ -4,10 +4,10 @@
 	let { current = '' }: { current?: string } = $props();
 </script>
 
-<nav class="font-mono text-xs" aria-label="Documentation">
+<nav class="text-sm" aria-label="Documentation">
 	{#each navGroups as group (group.title)}
 		<div class="mb-6">
-			<p class="mb-2 flex items-center gap-2 text-2xs tracking-[0.16em] text-fog-dim uppercase">
+			<p class="mb-2 flex items-center gap-2 font-mono text-2xs tracking-[0.14em] text-fog-dim uppercase">
 				<span>{group.title}</span>
 				<span class="h-px flex-1 bg-line"></span>
 			</p>

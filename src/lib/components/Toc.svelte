@@ -30,8 +30,8 @@
 </script>
 
 {#if headings.length}
-	<div class="font-mono text-[11px]">
-		<p class="mb-3 text-2xs tracking-[0.16em] text-fog-dim uppercase">on this page</p>
+	<div class="text-[13px]">
+		<p class="mb-3 font-mono text-2xs tracking-[0.14em] text-fog-dim uppercase">on this page</p>
 		<ul class="space-y-1.5 border-l border-line">
 			{#each headings as heading (heading.id)}
 				<li>

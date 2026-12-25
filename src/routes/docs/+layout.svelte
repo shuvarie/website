@@ -22,7 +22,7 @@
 
 <div class="mx-auto flex w-full max-w-6xl gap-10 px-5 sm:px-8">
 	<aside
-		class="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-56 shrink-0 flex-col gap-6 overflow-y-auto border-r border-line/70 py-8 pr-5 lg:flex xl:w-60"
+		class="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-56 shrink-0 flex-col gap-6 overflow-y-auto border-r border-line py-8 pr-5 lg:flex xl:w-60"
 	>
 		<Search />
 		<DocsNav current={slug} />
@@ -41,7 +41,7 @@
 			<button
 				type="button"
 				onclick={() => (mobileOpen = !mobileOpen)}
-				class="flex items-center gap-2 border border-line bg-ink px-2.5 py-1.5 font-mono text-[11px] text-fog"
+				class="flex items-center gap-2 border border-line px-2.5 py-1.5 text-[13px] text-fog"
 			>
 				<span class="text-gold">{mobileOpen ? '×' : '≡'}</span>
 				{mobileOpen ? 'close' : 'sections'}

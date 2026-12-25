@@ -1,12 +1,12 @@
 ---
 title: Scenes
-description: "Named bundles of system prelude, hooks and tool rosters — plus subagents."
+description: "Named bundles of system prelude, hooks, tool rosters and subagent workers."
 group: Configuration
 order: 9
 ---
 
-A *scene* is the agent's mission profile: its system prompts, sub-agents and
-tool gates.
+A *scene* is the agent's mission profile: its system prompts, sub-agent
+settings and tool gates.
 
 ## Built-in scenes
 
@@ -16,15 +16,14 @@ sets.
 
 | Scene | Description | Roster & tools |
 | ------- | ------------- | ---------------- |
-| **Default** | Plain coding behavior, no scene configured | Full tool roster; all subagents |
-| **Advisor** | Advice and planning: inspection and research only, no modifications | Read-only tools; `run_tests`/`edit_files` disabled |
-| **Reviewer** | Code review: read the code, run checks, report findings without applying them | Read-only tools plus `run_shell`; `edit_files` disabled |
-| **Orchestrator** | Agent orchestration: decompose the task, delegate to subagent workers, verify, integrate | Full tool roster; `tool-concurrency 4`; extra `architect`, `critic`, `scout` read-only workers |
+| **Default** | Plain coding behavior, no scene configured | Full tool roster; the generic `subagent` tool |
+| **Advisor** | Advice and planning: inspection and research only, no modifications | Read-only tools; `run_shell` and the edit tools disabled |
+| **Reviewer** | Code review: read the code, run checks, report findings without applying them | Read-only tools plus `run_shell`; edit tools disabled |
+| **Orchestrator** | Agent orchestration: decompose the task, delegate to subagent workers, verify, integrate | Full tool roster, `tool-concurrency 5`; delegation through the `subagent` tool |
 
-The built-in subagent workers are **`explore_workspace`** (read-only
-research), **`run_tests`** (build/test/lint commands) and **`edit_files`**
-(write files). The Orchestrator adds a planning bench of read-only workers
-on top.
+The read-only roster keeps `read_file`, `list_dir`, `grep`, `glob`, `skill`,
+`lsp`, `webfetch`, `web_search`, `question` and `todo`; the Reviewer adds
+`run_shell` and the Orchestrator keeps everything.
 
 ## Declaring a scene
 
@@ -53,17 +52,21 @@ Scene fields:
   `disable-all`, plus per-tool overrides: `tool "a" "b" { disabled #true }`
   or `tool "…" { ask #true }`. Under `disable-all`, re-enable a tool with
   `disabled #false` / `enabled #true`.
-- `subagents { … }` — the worker roster. `disabled #true` empties it
-  entirely; a named child overrides a built-in worker or defines a new one.
-  A worker takes `description "…"`, `toolset "none|read|command|edit"`
-  (default `read`), `disabled`/`enabled`, `thinking`, and its own
-  `system-prompts` and `tools` blocks.
+- `subagents { … }` — `disabled #true` removes the `subagent` tool, so the
+  scene spawns nothing; a named child defines a worker entry (see below).
 - `ranking { … }` — how the scene ranks the `question` tool's options —
   see [Decisions](/docs/configuration/decisions).
 - `tool-concurrency N` — how many tool calls from one assistant message run
-  at once (default `1`, sequential).
+  at once. The unset default is parallel (`5`); `0` and `1` both mean
+  sequential.
 - `thinking #true` — reserved for future use; it round-trips but does
   nothing yet.
+
+### Subagents in a scene
+
+Spawning is generic: one `subagent` tool whose brief the main agent writes
+(see [Tools](/docs/configuration/tools#subagent)). A scene's `subagents`
+block controls it:
 
 ```kdl
 scenes {
@@ -71,18 +74,30 @@ scenes {
         description "Write, then have a reviewer look"
         tool-concurrency 4
         subagents {
-            edit_files { toolset "edit" }
-            inspector {
+            disabled #true        // removes the subagent tool entirely
+
+            // Named entries are what a `worker "…"` permission check resolves
+            // against — its prelude becomes the check's system prompt.
+            reviewer {
                 description "Check the diff for regressions"
-                toolset "read"
+                system-prompts { prelude "You review code for regressions." }
             }
         }
     }
 }
 ```
 
+A worker entry takes `description "…"` (kept for config compatibility),
+`toolset "none|read|command|edit"` (default `read`), `disabled`/`enabled`,
+`thinking`, `system-prompts` and its own `tools` block. A `worker` check
+always runs with no tools and one turn and warns when its entry asks for
+tools — it judges, it must not act (see
+[Permissions → Decision checks](/docs/configuration/permissions#decision-checks)).
+
 Scenes can also be dropped in as `scene.d/*.kdl` files next to any config
-level. Switch scenes live with [`/scene`](/docs/usage/commands).
+level. Switch scenes live with [`/scene`](/docs/usage/commands), or cycle
+through the configured ones with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd>/
+<kbd>→</kbd>.
 
 ## Mid-session switching
 

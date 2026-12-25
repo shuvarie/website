@@ -1,6 +1,6 @@
 ---
 title: Interface & themes
-description: "Sidebar, notifications, image protocols and the theme system."
+description: "Sidebar, notifications, titles, image protocols and the theme system."
 group: Configuration
 order: 2
 ---
@@ -12,7 +12,7 @@ order: 2
 | `frame-rate` | `60` | TUI frame-rate cap; `0` uncapped |
 | `sidebar` | `auto` | `auto` (expanded when the terminal is ≥ 80 cols), `expanded` or `collapsed` |
 | `copy-on-select` | `#false` | Copy text automatically when selected with the mouse |
-| `theme` | `Faerun` | Name of a built-in or configured theme |
+| `theme` | `Faerun` | Name of a built-in or configured theme (optionally `Name:variant`) |
 
 ## image
 
@@ -29,13 +29,15 @@ ui {
 
 ## title
 
-Inside `ui`. A new session is titled from its first prompt, capped at
-`max-chars` (default 30). The `auto-gen` switch drafts the title with an LLM
-right after the first prompt instead; the optional `llm` block carries the
+Inside `ui`. By default a new session is given a **built-in title** — a random
+"Adjective Noun" pair of medieval-fantasy words (`Crimson Warden`, `Arcane
+Tome`, …) with no LLM involved — capped at `max-chars` (default 30). The
+`auto-gen` switch opts into drafting the title with an LLM right after the
+first prompt creates the session; the optional `llm` block carries the
 settings for those calls (`provider` defaults to the active connection,
-`model` to the provider's default small model, `system-prompt` to a built-in
-prompt). [`/gen-title`](/docs/usage/commands) re-drafts on demand, and an
-explicit [`/title`](/docs/usage/commands) rename wins over a draft:
+`model` to the provider's catalog default small model, `system-prompt` to a
+built-in prompt). An explicit [`/title`](/docs/usage/commands) rename wins
+over a draft, and [`/gen-title`](/docs/usage/commands) drafts one on demand:
 
 ```kdl
 ui {
@@ -52,19 +54,20 @@ ui {
 }
 ```
 
-`auto-gen` is a bare switch: its presence alone turns it on.
+`auto-gen` is a bare switch: its presence alone turns it on. The built-in
+title stands until a generated title arrives, and the generated write never
+clobbers a manual rename that landed meanwhile.
 
 ## notify
 
 Inside `ui`. What Shuvarie does when an agent turn ends, or stops to wait for
-you — a desktop notification sent through the terminal (OSC 9) and,
-optionally, a sound:
+you — a desktop notification sent through the terminal (OSC 9) and a sound:
 
 ```kdl
 ui {
     notify {
         disabled #true            // #true turns the toast off (it is on by default)
-        sound                     // opt into audio; the bare switch turns it on
+        sound #false              // the sound is on by default too
         sound-file "/path/ding.oga"        // file for a completed turn
         error-sound-file "/path/err.oga"   // file for a failed turn
     }
@@ -86,12 +89,11 @@ answer — a permission ask and a question prompt — as
 notification is worth having when you have stepped away; the status row alone
 cannot reach you.
 
-The sound is **off** by default and opted into with the `sound` switch;
+The sound is **on** by default too and switched off with `sound #false`;
 `sound-file` and `error-sound-file` only pick the files — they do not turn
-the sound on — so `sound` alone plays the platform's own defaults: the
-desktop sound theme on Linux
-(`/usr/share/sounds/freedesktop/stereo/complete.oga`, and KDE's
-`ocean/stereo/dialog-error.oga` for failures), the `Glass` and `Basso`
+the sound on — so the defaults play the platform's own sounds: the desktop
+sound theme on Linux (`/usr/share/sounds/freedesktop/stereo/complete.oga`, and
+KDE's `ocean/stereo/dialog-error.oga` for failures), the `Glass` and `Basso`
 system alerts on macOS, and the Windows `notify` / `Critical Stop` wavs.
 Naming a file replaces its list rather than adding to it. `sound-file` is the
 one played for a completed turn and for both waiting prompts (they carry one
@@ -104,17 +106,23 @@ or player is simply silent — never a failed turn.
 
 ## themes
 
-Shuvarie ships with five theme families, each with a variant per terminal
+Shuvarie ships with six theme families, each with a variant per terminal
 mode. `ui { theme "Name" }` picks one; when the name has both a dark and a
-light variant, the one matching the terminal's background is chosen.
+light variant, the one matching the terminal's mode is chosen. That mode is
+detected at startup — by asking the terminal for its background colour (OSC
+11) and reading colour-scheme reports — and followed live when the terminal
+reports a scheme change. A theme whose background differs from the terminal's
+is washed over a cover mixed from the terminal background, so the TUI never
+flashes a mismatched rectangle.
 
 | Family | Variants |
 | -------- | ---------- |
-| **Faerun** | base (dark, the default), `light` |
+| **Faerun** | base (dark, the default), `dark`, `light` |
 | **Tokyo Night** | `night` (base), `storm` (dark), `day` (light) |
 | **Kanagawa** | `wave` (base), `dragon` (dark), `lotus` (light) |
 | **Ayu** | `dark` (base), `light` |
 | **One** | `dark` (base), `light` |
+| **Sha-Chi** | `dark` (base), `light` — ink and cinnabar |
 
 [`/theme`](/docs/usage/commands) picks a theme live with a preview. Define
 your own in `themes { … }` or drop files into `themes.d/`; unset roles keep

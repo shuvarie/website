@@ -14,14 +14,13 @@
 	/>
 </svelte:head>
 
-<div class="relative overflow-hidden border-b border-line">
-	<div class="pointer-events-none absolute inset-0 bg-grid opacity-40"></div>
-	<div class="relative mx-auto w-full max-w-3xl px-5 pt-14 pb-10 sm:px-8">
-		<p class="font-mono text-2xs tracking-[0.18em] text-gold/80 uppercase">// about</p>
-		<h1 class="mt-3 font-mono text-2xl font-semibold tracking-tight text-chalk sm:text-3xl">
+<div class="border-b border-line">
+	<div class="mx-auto w-full max-w-3xl px-5 pt-14 pb-10 sm:px-8">
+		<p class="font-mono text-2xs tracking-[0.14em] text-gold/80 uppercase">// about</p>
+		<h1 class="mt-3 text-3xl font-semibold tracking-tight text-chalk sm:text-4xl">
 			⚔️ シュヴァリエ
 		</h1>
-		<p class="mt-2 font-mono text-xs text-fog">
+		<p class="mt-2 text-[15px] text-fog">
 			chevalier, n. — a knight; one who rides by a code.
 		</p>
 	</div>

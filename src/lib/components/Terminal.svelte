@@ -6,8 +6,11 @@
 	/**
 	 * The hero terminal is a real asciinema recording (`static/demo/*.cast`),
 	 * played by the asciinema player — a Rust/WASM core over a text file, so the
-	 * transcript stays selectable. The player and the 2.4 MB cast are fetched
-	 * only once the panel is about to be seen, keeping the first paint cheap.
+	 * transcript stays selectable. The recording was trimmed to start at 0:22 of
+	 * the original session (the prompt being typed; the screen state up to that
+	 * point is replayed as the cast's first frame), so the demo opens straight
+	 * into the turn. The player and the 2.3 MB cast are fetched only once the
+	 * panel is about to be seen, keeping the first paint cheap.
 	 */
 	type Props = { class?: string };
 

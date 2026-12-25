@@ -18,13 +18,17 @@ loses nothing.
   where the query row takes the first keystroke: typing filters titles
   (fuzzy, best match first), <kbd>↑</kbd>/<kbd>↓</kbd> move, <kbd>Enter</kbd>
   resumes, <kbd>Ctrl+D</kbd> deletes (then again to confirm) and
-  <kbd>Ctrl+O</kbd> starts a new session without one to resume.
+  <kbd>Ctrl+O</kbd> starts a new session without one to resume. A resumed
+  session re-enters the [worktree](/docs/usage/worktree) it ran in, unless
+  `--worktree` says otherwise.
 - **Every tab has its own session.** A session belongs to the tab whose
   workspace it lives in, and the picker lists the sessions of the workspace on
   screen — see [Tabs](/docs/usage/tabs).
-- **Titles.** New sessions are titled from the first prompt. `/title`
-  renames them, [`/gen-title`](/docs/usage/commands) drafts one with the
-  LLM, and `ui { title { auto-gen } }` drafts automatically — see
+- **Titles.** By default a new session gets a built-in title: a random
+  "Adjective Noun" pair of medieval-fantasy words, drafted at creation with no
+  LLM involved and capped by `ui.title.max-chars` (default 30). `/title`
+  renames it, [`/gen-title`](/docs/usage/commands) drafts one with the LLM, and
+  `ui { title { auto-gen } }` drafts automatically — see
   [Interface](/docs/configuration/ui).
 - **One knight per horse**: a session locks while it is open elsewhere, and
   the picker marks it *in use*.
@@ -46,8 +50,11 @@ loses nothing.
   from. Files on disk are never reverted.
 - **Compaction.** When the input budget is exceeded, older history is
   summarized automatically; `/compact [instruction]` runs it on demand —
-  see [Agent & context](/docs/configuration/agent).
-- **Export / import.** `/export [path]` (or `shuvarie export [DEST]`)
+  see [Agent & context](/docs/configuration/agent). Replaced regions are
+  spilled to the transcript directory before the checkpoint points at them,
+  and [`/uncompact`](/docs/usage/commands) undoes the newest compaction — the
+  transcript was never rewritten, so the full history comes back.
+- **Export / import.** `/export [path]` (or `shuvarie export <DEST>`)
   writes a self-contained JSON snapshot; `shuvarie import <FILE>` restores
   one. [Embeddings](/docs/configuration/providers) are regenerated on
   import.

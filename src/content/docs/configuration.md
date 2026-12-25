@@ -29,3 +29,5 @@ defaults.
   touch
 - [Decisions](/docs/configuration/decisions) — decision models and option
   ranking
+- [Key bindings](/docs/configuration/keys) — remap main-screen shortcuts
+  with `keys { … }`

@@ -119,7 +119,7 @@
 <button
 	type="button"
 	onclick={show}
-	class="flex h-8 w-full items-center gap-2 border border-line bg-ink px-2.5 font-mono text-[11px] text-fog-dim transition-colors hover:border-line-bright hover:text-fog"
+	class="flex h-8 w-full items-center gap-2 border border-line px-2.5 font-mono text-[11px] text-fog-dim transition-colors hover:border-line-bright hover:text-fog"
 >
 	<span class="text-gold/70">/</span>
 	<span>search docs</span>
@@ -129,32 +129,32 @@
 {#if open}
 	<div
 		use:portal
-		class="fixed inset-0 z-50 flex items-start justify-center bg-void/80 px-4 pt-[12vh] backdrop-blur-sm"
+		class="fixed inset-0 z-50 flex items-start justify-center bg-void/80 px-4 pt-[12vh]"
 		role="presentation"
 		onclick={(event) => event.target === event.currentTarget && hide()}
 	>
 		<div
-			class="panel w-full max-w-lg shadow-[0_30px_90px_-30px_rgba(0,0,0,0.95)]"
+			class="panel w-full max-w-lg shadow-[0_24px_70px_-30px_rgba(0,0,0,0.9)]"
 			role="dialog"
 			aria-modal="true"
 			aria-label="Search documentation"
 		>
 			<div class="flex items-center gap-2 border-b border-line px-3">
-				<span class="text-gold">/</span>
+				<span class="font-mono text-gold">/</span>
 				<input
 					bind:this={input}
 					bind:value={query}
 					placeholder="search the manual…"
-					class="h-11 flex-1 bg-transparent font-mono text-xs text-chalk outline-none placeholder:text-fog-dim"
+					class="h-11 flex-1 bg-transparent text-[15px] text-chalk outline-none placeholder:text-fog-dim"
 				/>
 				<kbd class="border border-line-bright px-1 py-px font-mono text-[10px] text-fog-dim">esc</kbd>
 			</div>
 
 			<ul class="max-h-80 overflow-y-auto p-1.5">
 				{#if loading && !entries.length}
-					<li class="px-2.5 py-2 font-mono text-[11px] text-fog-dim">loading index…</li>
+					<li class="px-2.5 py-2 text-sm text-fog-dim">loading index…</li>
 				{:else if !results.length}
-					<li class="px-2.5 py-2 font-mono text-[11px] text-fog-dim">no matches</li>
+					<li class="px-2.5 py-2 text-sm text-fog-dim">no matches</li>
 				{:else}
 					{#each results as entry, i (entry.slug)}
 						<li>
@@ -162,13 +162,13 @@
 								type="button"
 								onmouseenter={() => (cursor = i)}
 								onclick={() => go(entry)}
-								class="flex w-full items-baseline gap-3 px-2.5 py-1.5 text-left font-mono text-[11px] transition-colors {i ===
+								class="flex w-full items-baseline gap-3 px-2.5 py-1.5 text-left text-sm transition-colors {i ===
 								cursor
 									? 'bg-gold/10 text-chalk'
 									: 'text-fog hover:bg-panel-2'}"
 							>
 								<span class="truncate">{entry.title}</span>
-								<span class="ml-auto shrink-0 text-2xs text-fog-dim">{entry.group}</span>
+								<span class="ml-auto shrink-0 font-mono text-2xs text-fog-dim">{entry.group}</span>
 							</button>
 						</li>
 					{/each}

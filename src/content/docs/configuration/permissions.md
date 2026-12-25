@@ -55,7 +55,7 @@ costs a model call, so it is opt-in:
 permissions {
     shell-patterns {
         check "git push" { decision "is-this-safe" }   // a `noul` decision
-        check-all { worker "run_tests" }               // or a subagent worker
+        check-all { worker "reviewer" }               // a worker from the scene's `subagents`
     }
     tool-check {
         decision "pick-verb"                           // a `choice` decision
@@ -67,7 +67,10 @@ permissions {
 ```
 
 - `check "<pattern>"…` / `check-all` take either a `decision "<name>"` or a
-  `worker "<name>"` child. Props: `pattern="raw|regex"` (default raw),
+  `worker "<name>"` child. A `worker` check names a `subagents` entry of the
+  active scene: its `prelude` becomes the check's system prompt, and the check
+  always runs the worker with no tools and one turn — it judges, it must not
+  act. Props: `pattern="raw|regex"` (default raw),
   `on-error="allow|ask|deny"` (default `ask`) and, for decisions only,
   `threshold` (a probability in `0..=1`, default `0.5`). Checks are
   tighten-only: they never spend a call on a command already denied by a

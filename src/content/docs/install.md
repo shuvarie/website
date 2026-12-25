@@ -59,7 +59,7 @@ run it with options:
 
 | Option | Meaning |
 | ---------- | --------- |
-| `-v`, `--version VER` | Install a specific version instead of the latest (`0.6.7` or `v0.6.7`) |
+| `-v`, `--version VER` | Install a specific version instead of the latest (`0.7.0` or `v0.7.0`) |
 | `-d`, `--dir DIR` | Install the binary into `DIR` |
 | `--libc LIBC` | Linux only: `gnu` (default) or `musl` (fully static) |
 | `--no-verify` | Skip SHA-256 checksum verification |
@@ -134,7 +134,10 @@ first time:
    <kbd>Enter</kbd> opens the form); on the closing page any key hands the
    terminal to the session. Pick a provider kind, give it a name, and paste
    an API key (local Ollama needs none) — until a provider is configured
-   there is no way into a session. The result is written to
+   there is no way into a session. If your keys are already exported in the
+   environment, the provider dialog's **Scan environment for keys…** row
+   finds them in one step (the same scan [`/scan-providers`](/docs/usage/commands)
+   and `shuvarie provider scan` run). The result is written to
    `~/.config/shuvarie/connections.kdl`. <kbd>Ctrl+C</kbd> asks to quit from
    every page.
 2. **Workspace trust.** Shuvarie scans the project for agent instructions

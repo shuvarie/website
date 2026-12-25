@@ -80,13 +80,13 @@
 			rel="noreferrer"
 			title="Download {detail}"
 			aria-label="Download {detail}"
-			class="group flex min-w-0 flex-1 flex-col justify-center px-4 font-mono transition-colors hover:bg-gold-soft"
+			class="group flex min-w-0 flex-1 flex-col justify-center px-4 transition-colors hover:bg-gold-soft"
 		>
-			<span class="flex items-center gap-1.5 text-xs leading-none font-medium">
+			<span class="flex items-center gap-1.5 text-sm leading-none font-medium">
 				<span class="transition-transform group-hover:translate-y-0.5">↓</span>
 				download
 			</span>
-			<span class="mt-1 text-2xs leading-none text-void/60">{caption}</span>
+			<span class="mt-1 font-mono text-2xs leading-none text-void/60">{caption}</span>
 		</a>
 
 		<span class="w-px shrink-0 bg-void/25"></span>
