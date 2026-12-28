@@ -18,8 +18,10 @@ defaults.
 - [Skills](/docs/configuration/skills) — reusable prompts and procedures
 - [Tools & integrations](/docs/configuration/tools) — `tools` (web
   search, custom stdio tools, MCP servers), `shell`, `lsp`
-- [Codemode](/docs/configuration/codemode) — the Rhai scripting tool, the
+- [Code Mode](/docs/configuration/codemode) — the Rhai scripting tool, the
   roster split modes, and its limits
+- [Assisted-By](/docs/configuration/assisted-by) — the disclosure trailer
+  `/assisted-by` shows, and its Minijinja format
 - [Attachments](/docs/configuration/attachments) — documents, images and
   the office converter
 - [Providers & models](/docs/configuration/providers) —

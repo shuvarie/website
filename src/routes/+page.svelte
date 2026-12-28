@@ -10,7 +10,7 @@
 			body: 'OpenAI-compatible, Anthropic, Google, Bedrock, Ollama and more, configured in one connections.kdl and switchable on the fly with /model. /scan-providers registers every provider whose API key is already in your environment.'
 		},
 		{
-			title: 'Codemode',
+			title: 'Code Mode',
 			body: 'One tool that runs a Rhai script, and the script calls the others: dependent calls become one round trip, intermediate results never reach the context.'
 		},
 		{
@@ -73,7 +73,7 @@
 		{
 			href: '/docs/configuration',
 			label: 'Configuration',
-			body: 'Every KDL file: providers, scenes, codemode, permissions, themes and key bindings.'
+			body: 'Every KDL file: providers, scenes, code mode, permissions, themes and key bindings.'
 		}
 	];
 </script>
@@ -82,7 +82,7 @@
 	<title>Shuvarie — an AI coding agent for chivalrous people</title>
 	<meta
 		name="description"
-		content="Shuvarie (シュヴァリエ) is a terminal-native AI coding agent: agentic edits, a forkable session tree, codemode, subagents, worktrees, goal mode, skills, scenes and granular permissions. Written in Rust."
+		content="Shuvarie (シュヴァリエ) is a terminal-native AI coding agent: agentic edits, a forkable session tree, code mode, subagents, worktrees, goal mode, skills, scenes and granular permissions. Written in Rust."
 	/>
 </svelte:head>
 
@@ -180,7 +180,7 @@
 			<div>
 				<p class="font-mono text-2xs tracking-[0.14em] text-gold/80 uppercase">// spotlight</p>
 				<h2 class="mt-2 text-2xl font-semibold tracking-tight text-chalk sm:text-3xl">
-					Codemode: one tool, a script, every other tool
+					Code Mode: one tool, a script, every other tool
 				</h2>
 				<p class="mt-4 max-w-md text-[15px] leading-relaxed text-fog">
 					Instead of emitting N tool calls and reading N results, the model writes a Rhai
@@ -210,7 +210,7 @@
 					href="/docs/configuration/codemode"
 					class="mt-7 inline-flex items-center gap-2 text-[15px] text-gold-soft hover:text-gold"
 				>
-					read the codemode docs <span>→</span>
+					read the Code Mode docs <span>→</span>
 				</a>
 			</div>
 

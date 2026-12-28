@@ -24,7 +24,7 @@ order: 2
 | `/variant` | Select variant | Pick the model's reasoning effort (`/variant HIGH`) |
 | `/theme` | Theme | Pick the TUI theme, with live previews (`/theme <name>`) |
 | `/peak-table` | Peak periods | Show the model's peak/off-peak windows; `t` switches timezone |
-| `/codemode` | Codemode | Offer the Rhai scripting tool, and how it presents the roster |
+| `/codemode` | Code Mode | Offer the Rhai scripting tool, and how it presents the roster |
 | `/settings` | Settings | Edit the global and local config layers; <kbd>Ctrl</kbd>+<kbd>S</kbd> saves |
 | `/title` | Edit title | Rename the current session (`/title My title`) |
 | `/gen-title` | Generate title | Draft the session title with the LLM |
@@ -82,7 +82,7 @@ mid-session — **Offered** (`on`, `auto`, `off`), **Roster** (`declared`,
 `declare-builtin`, `only`) and **Keep state** — and reports the limits a
 script runs under; a change is written back to your config file. The limits
 themselves (timeout, operation and call caps, inline budget) stay in
-`shuvarie.kdl` — see [Codemode](/docs/configuration/codemode).
+`shuvarie.kdl` — see [Code Mode](/docs/configuration/codemode).
 
 `/settings` opens a two-tab overlay over the **global** and **local** config
 layers. Edits are staged in the overlay and written when you press

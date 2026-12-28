@@ -9,7 +9,7 @@
 	<title>The manual — Shuvarie docs</title>
 	<meta
 		name="description"
-		content="Install Shuvarie, learn the prompt, and configure every KDL file: providers, scenes, codemode, permissions and themes."
+		content="Install Shuvarie, learn the prompt, and configure every KDL file: providers, scenes, code mode, permissions and themes."
 	/>
 </svelte:head>
 

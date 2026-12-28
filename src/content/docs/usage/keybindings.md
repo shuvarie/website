@@ -125,7 +125,7 @@ stepped away. See [`ui.notify`](/docs/configuration/ui#notify).
 | Todo list | <kbd>↑</kbd>/<kbd>↓</kbd> or `j`/`k` move, <kbd>Home</kbd>/`g` and <kbd>End</kbd>/`G` jump to the ends, <kbd>Esc</kbd>/`q` close |
 | Goal board | <kbd>↑</kbd>/<kbd>↓</kbd> or `j`/`k` move, <kbd>Home</kbd>/`g` and <kbd>End</kbd>/`G` jump to the ends, <kbd>Ctrl+P</kbd>/<kbd>Ctrl+N</kbd> move, <kbd>Esc</kbd>/`q` close |
 | Peak table | `t` switch the time columns between the schedule's zone, UTC and local time, <kbd>Esc</kbd>/`q` close |
-| Codemode overlay | <kbd>↑</kbd>/<kbd>↓</kbd> (<kbd>Ctrl+P</kbd>/<kbd>Ctrl+N</kbd>) walk, <kbd>Enter</kbd>/<kbd>Space</kbd> change a switch, <kbd>Esc</kbd> close |
+| Code Mode overlay | <kbd>↑</kbd>/<kbd>↓</kbd> (<kbd>Ctrl+P</kbd>/<kbd>Ctrl+N</kbd>) walk, <kbd>Enter</kbd>/<kbd>Space</kbd> change a switch, <kbd>Esc</kbd> close |
 | Settings overlay | <kbd>Tab</kbd>/<kbd>→</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd>/<kbd>←</kbd> switch layer, <kbd>↑</kbd>/<kbd>↓</kbd> (`j`/`k`) walk, <kbd>Enter</kbd>/<kbd>Space</kbd> change, `r`/<kbd>Delete</kbd> reset, <kbd>Ctrl+S</kbd> save, <kbd>Esc</kbd> close/discard |
 | Provider scan | <kbd>Enter</kbd>/`y` add the listed providers, <kbd>Esc</kbd>/`n` cancel |
 | Confirm quit | <kbd>Enter</kbd>/<kbd>Ctrl+C</kbd>/`y` quit, <kbd>Esc</kbd>/`n` stay |

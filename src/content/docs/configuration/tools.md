@@ -12,7 +12,7 @@ A turn offers the model the scene's enabled tools out of:
 | Tool | Purpose |
 | ---- | ------- |
 | `read_file` | Read text files by line window; documents and images too — see [Attachments](/docs/configuration/attachments) |
-| `write_file` | Create or overwrite a file (a read-first check guards overwrites) |
+| `write_file` | Create or overwrite a file (`mode="create"` refuses an existing file) |
 | `edit_file` | Replace exact spans in a file |
 | `apply_patch` | Apply a multi-file patch envelope |
 | `delete_file` | Delete a file |
@@ -28,7 +28,7 @@ A turn offers the model the scene's enabled tools out of:
 | `todo` | The session's todo chapters |
 | `subagent` | Spawn subagents (see below) |
 | `goal` | Offered only while a [goal](/docs/usage/goal) is active |
-| `codemode` | The Rhai scripting tool, offered by default — see [Codemode](/docs/configuration/codemode) |
+| `codemode` | The Rhai scripting tool, offered by default — see [Code Mode](/docs/configuration/codemode) |
 
 Custom stdio tools and MCP tools join the roster under their own names (see
 below).
@@ -192,7 +192,7 @@ The same declarations can be managed from the shell with
 (`list`, `add stdio`, `remove`).
 
 Every tool on this page is also reachable from a script: with
-[codemode](/docs/configuration/codemode) on (the default) configured
+[Code Mode](/docs/configuration/codemode) on (the default) configured
 `tool` entries and MCP tools leave the model's roster and are called from
 Rhai instead (`mcp::<server>::<tool>`), which is what keeps a large MCP
 roster out of the context window.

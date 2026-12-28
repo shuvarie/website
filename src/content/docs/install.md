@@ -46,6 +46,15 @@ curl -fsSL https://shuvarie.org/install.sh | sh
 - Windows: use the `.zip` or the `-setup-…exe` installer from the
   [releases page](https://github.com/shuvarie/shuvarie/releases).
 
+<Aside kind="note" title="the Windows installer">
+	The `-setup-…exe` NSIS installer offers four tasks, all ticked by default:
+	add the install folder to `PATH`, create desktop and Start Menu shortcuts,
+	and add **Open shuvarie here** to the folder right-click menu (which opens
+	the agent in that folder through Windows Terminal, falling back to a plain
+	console). A silent install has no task page, so the desktop shortcut is left
+	off there: `shuvarie-setup.exe /S [/AllUsers | /CurrentUser]`.
+</Aside>
+
 It installs to `/usr/local/bin` when run as root and to `$HOME/.local/bin`
 otherwise. When that directory is not already on your `PATH` the script says so
 and prints the `export PATH=…` line for your shell profile.

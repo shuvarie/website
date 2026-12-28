@@ -59,7 +59,8 @@ loses nothing.
   one. [Embeddings](/docs/configuration/providers) are regenerated on
   import.
 - **Assisted-By.** `/assisted-by` shows the models that served the session
-  as an `Assisted-By:` trailer — the catalog's `org/model` codes, or the
-  configured id for a model the catalog does not know, in first-use order
-  with the first non-default scene that used each one;
+  as an `Assisted-By:` trailer — the catalog's `model[:variant]` codes, or the
+  configured id for a model the catalog does not know, in first-use order —
+  defaulting to `Assisted-By: Shuvarie:<code>, <code>`, and rendered from a
+  Minijinja template under [`assisted-by`](/docs/configuration/assisted-by);
   <kbd>Enter</kbd> copies it.

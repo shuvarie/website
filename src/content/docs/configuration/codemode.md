@@ -1,5 +1,5 @@
 ---
-title: Codemode
+title: Code Mode
 description: "One tool that runs Rhai, and the script calls the rest."
 group: Configuration
 order: 6
@@ -7,7 +7,7 @@ order: 6
 
 ## codemode
 
-Codemode turns the tool roster into one tool: instead of emitting N tool
+Code Mode turns the tool roster into one tool: instead of emitting N tool
 calls and reading N results, the model writes a
 [Rhai](https://rhai.rs) script and the script calls the tools. Intermediate
 results stay inside the script, so several dependent calls cost one round

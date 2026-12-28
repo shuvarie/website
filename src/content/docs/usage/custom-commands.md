@@ -8,7 +8,8 @@ order: 9
 Built-in commands cover the app; custom commands cover your workflow. A
 custom command is a directory holding a `command.md`: the directory name is
 the slash alias, the frontmatter sets the menu title and an optional model
-override, and the body is the prompt template sent to the agent.
+override, and the body is a Minijinja prompt template rendered when the
+command runs.
 
 ## Adding a command
 
@@ -29,10 +30,12 @@ override, and the body is the prompt template sent to the agent.
    ```markdown
    ---
    title: Commit code
-   model: anthropic/claude-x
+   model: anthropic/claude-sonnet-4-5
    ---
 
-   Commit {{arguments}} with conventional commits.
+   Write a commit message for the staged changes.
+
+   {% if arguments %}Extra instructions: {{ arguments }}{% endif %}
    ```
 
 3. Run `/commit tidy the parser` from the prompt, or pick **Commit code** from
@@ -46,10 +49,16 @@ The optional YAML frontmatter accepts two fields:
 | `title` | Label shown in the command menu; defaults to the directory name |
 | `model` | Model override for the turn, as `<provider_kind>/<model>` |
 
-`{{arguments}}` is replaced everywhere it appears in the body by whatever was
-typed after the command name. When the placeholder is missing and arguments
-were given, the arguments are appended after a blank line; when the command is
-run with no arguments, the placeholder is replaced by an empty string.
+The body is a [Minijinja](https://docs.rs/minijinja) template. Whatever is
+typed after the command name is bound to `arguments` (an empty string when the
+command is run bare), so `{% if arguments %}` guards optional extras and the
+usual filters and loops are available. When the template never references
+`arguments` and arguments were given, they are appended after a blank line.
+
+Templates are validated when the commands load: a syntax error, or a variable
+other than `arguments` and Minijinja's own globals, warns and skips the
+command. Write `{% raw %}…{% endraw %}` when the prompt needs literal template
+syntax.
 
 A `model:` that names a provider **kind** (`anthropic/…`, `openai/…`)
 resolves through

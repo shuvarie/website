@@ -38,14 +38,15 @@ sections are ignored; duplicate keys are an error.
 
 ## Accepted sections
 
-`ui`, `db`, `embedding`, `agent`, `attachments`, `lsp`, `skills`,
+`ui`, `db`, `embedding`, `agent`, `assisted-by`, `attachments`, `lsp`, `skills`,
 `default-providers`, `context`, `shell`, `registries`, `tools`, `codemode`,
 `permissions`, `decisions`, `ranking`, `scenes`, `themes`, `retry`, `keys` —
 each is covered on a subsection page: [Interface](/docs/configuration/ui),
 [Agent & context](/docs/configuration/agent),
+[Assisted-By](/docs/configuration/assisted-by),
 [Skills](/docs/configuration/skills),
 [Tools & integrations](/docs/configuration/tools),
-[Codemode](/docs/configuration/codemode),
+[Code Mode](/docs/configuration/codemode),
 [Attachments](/docs/configuration/attachments),
 [Providers & models](/docs/configuration/providers),
 [Scenes](/docs/configuration/scenes),
